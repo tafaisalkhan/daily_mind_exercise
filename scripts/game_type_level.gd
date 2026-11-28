@@ -195,7 +195,7 @@ func _build_ui() -> void:
 	tools.add_theme_constant_override("separation", 16)
 	column.add_child(tools)
 	hint_button = Button.new()
-	hint_button.text = "WATCH AD FOR HINT"
+	hint_button.text = "HINT"
 	hint_button.custom_minimum_size = Vector2(170, 58)
 	hint_button.add_theme_font_size_override("font_size", 19)
 	hint_button.add_theme_stylebox_override("normal", _button_style(Color("#248bc7")))
@@ -303,7 +303,7 @@ func _load_level(level_number: int) -> void:
 
 	type_data = parsed
 	current_type_id = str(type_data.get("type", ""))
-	hint_button.text = "HINT" if OS.get_name() != "Android" else "WATCH AD FOR HINT"
+	hint_button.text = "HINT"
 	var levels_arr: Array = type_data.get("levels", [])
 	var has_component := MODE_COMPONENTS.has(current_type_id)
 

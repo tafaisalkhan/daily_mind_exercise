@@ -18,6 +18,8 @@
         android:glEsVersion="0x00030000"
         android:required="true" />
 
+    <uses-permission android:name="com.android.vending.BILLING" />
+
     <application
         android:label="@string/godot_project_name_string"
         android:allowBackup="false"
@@ -27,6 +29,7 @@
         android:hasFragileUserData="false"
         android:requestLegacyExternalStorage="false"
         tools:ignore="GoogleAppIndexingWarning" >
+        <meta-data android:name="org.godotengine.plugin.v2.DailyMindServices" android:value="com.godot.game.DailyMindServices" />
         <receiver
             android:name=".DailyReminderReceiver"
             android:enabled="true"

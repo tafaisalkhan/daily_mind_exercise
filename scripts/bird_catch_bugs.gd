@@ -158,7 +158,7 @@ func _build_ui() -> void:
 	footer_text.add_child(progress_label)
 	footer_text.add_child(_label("TAP THE RIGHT FLYING BUG", 16, Color("#4d2512")))
 	hint_button = Button.new()
-	hint_button.text = "HINT" if OS.get_name() != "Android" else "WATCH AD FOR HINT"
+	hint_button.text = "HINT"
 	hint_button.custom_minimum_size = Vector2(170, 58)
 	hint_button.add_theme_font_size_override("font_size", 19)
 	hint_button.add_theme_stylebox_override("normal", _style(Color("#258dcc"), Color("#11517c")))

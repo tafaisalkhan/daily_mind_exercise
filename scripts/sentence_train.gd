@@ -314,7 +314,7 @@ func _build_ui() -> void:
 	bottom_bar.add_child(clear_btn)
 
 	var hint_btn := Button.new()
-	hint_btn.text = "HINT" if OS.get_name() != "Android" else "WATCH AD HINT"
+	hint_btn.text = "HINT"
 	hint_btn.custom_minimum_size = Vector2(156, 54)
 	hint_btn.add_theme_font_size_override("font_size", 18)
 	hint_btn.add_theme_color_override("font_color", Color.WHITE)

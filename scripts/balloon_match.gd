@@ -211,7 +211,7 @@ func _build_ui() -> void:
 	progress_label.offset_bottom = -12
 	add_child(progress_label)
 	var hint := Button.new()
-	hint.text = "HINT" if OS.get_name() != "Android" else "WATCH AD HINT"
+	hint.text = "HINT"
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	hint.offset_left = -164
 	hint.offset_top = -60

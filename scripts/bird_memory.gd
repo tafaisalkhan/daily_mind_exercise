@@ -179,7 +179,7 @@ func _build_ui() -> void:
 	replay_button.pressed.connect(_replay)
 	action_row.add_child(replay_button)
 	hint_button = Button.new()
-	hint_button.text = "HINT" if OS.get_name() != "Android" else "WATCH AD FOR HINT"
+	hint_button.text = "HINT"
 	hint_button.custom_minimum_size.y = 58
 	hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint_button.add_theme_font_size_override("font_size", 19)

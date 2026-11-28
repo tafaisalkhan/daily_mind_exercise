@@ -10,6 +10,9 @@ var highest_level: int = 1
 var highest_levels: Array[int] = [1, 0, 0, 0]
 var last_selected_levels: Array[int] = [1, 1, 1, 1]
 var coins: int = 0
+var last_daily_reward_date := ""
+var delivered_purchase_tokens: Array = []
+var played_this_launch := false
 var total_stars: int = 0
 var win_streak: int = 0
 var games_played: int = 0
@@ -62,6 +65,8 @@ func load_progress() -> void:
 		return
 	highest_level = int(config.get_value("progress", "highest_level", 1))
 	coins = int(config.get_value("progress", "coins", 0))
+	last_daily_reward_date = str(config.get_value("daily", "last_reward_date", ""))
+	delivered_purchase_tokens = config.get_value("progress", "delivered_purchase_tokens", [])
 	total_stars = int(config.get_value("progress", "total_stars", 0))
 	win_streak = int(config.get_value("progress", "win_streak", 0))
 	games_played = int(config.get_value("progress", "games_played", 0))
@@ -135,7 +140,7 @@ func load_progress() -> void:
 	if migrated_maze_progress:
 		save_progress()
 
-func save_progress() -> void:
+func save_progress() -> Error:
 	var config := ConfigFile.new()
 	config.set_value("progress", "save_version", SAVE_VERSION)
 	config.set_value("number_hunt", "highest_level", number_hunt_highest_level)
@@ -175,8 +180,25 @@ func save_progress() -> void:
 	config.set_value("privacy", "show_on_start", show_privacy_on_start)
 	config.set_value("settings", "difficulty_index", difficulty_index)
 	config.set_value("daily", "history", daily_history)
+	config.set_value("daily", "last_reward_date", last_daily_reward_date)
+	config.set_value("progress", "delivered_purchase_tokens", delivered_purchase_tokens)
 	config.set_value("daily", "first_date", daily_first_date)
-	config.save(SAVE_PATH)
+	return config.save(SAVE_PATH)
+
+func can_claim_daily_reward() -> bool:
+	return last_daily_reward_date != today_key()
+
+func claim_daily_reward(amount: int) -> bool:
+	if amount <= 0 or not can_claim_daily_reward():
+		return false
+	var previous_date := last_daily_reward_date
+	last_daily_reward_date = today_key()
+	coins += amount
+	if save_progress() != OK:
+		last_daily_reward_date = previous_date
+		coins -= amount
+		return false
+	return true
 
 func unlocked_chapter() -> int:
 	return maxi(1, int((highest_level - 1) / 10) + 1)
@@ -287,6 +309,7 @@ func register_game_type_win(type_index: int, level: int, stars: int, reward: int
 	win_streak += 1
 	games_played += 1
 	save_progress()
+	AdManager.record_level_completed(level)
 
 func _pick_bug_catch_mode() -> void:
 	if bug_catch_order.is_empty():
@@ -316,6 +339,7 @@ func register_bug_catch_win(mode: int, level: int, stars: int, reward: int) -> v
 	win_streak += 1
 	games_played += 1
 	save_progress()
+	AdManager.record_level_completed(level)
 
 func start_number_hunt(level: int) -> void:
 	start_game_type(6)
@@ -367,8 +391,7 @@ func register_win(level: int, stars: int, reward: int) -> void:
 	win_streak += 1
 	games_played += 1
 	save_progress()
+	AdManager.record_level_completed(level)
 
 func _playable_level(level: int) -> int:
 	return 13 if level == 11 or level == 12 else level
-
-

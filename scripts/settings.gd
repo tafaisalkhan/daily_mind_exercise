@@ -1,5 +1,6 @@
 extends Control
 
+const MenuPopups = preload("res://scripts/menu_popups.gd")
 const BACK_ICON := preload("res://assets/ui/back-arrow.svg")
 
 @onready var settings_panel: PanelContainer = $Margin/VBox/Panel
@@ -10,7 +11,11 @@ const BACK_ICON := preload("res://assets/ui/back-arrow.svg")
 @onready var restore_ads_button: Button = $Margin/VBox/Panel/Scroll/Content/RestoreAdsButton
 @onready var purchase_status: Label = $Margin/VBox/Panel/Scroll/Content/PurchaseStatus
 
+var _popups := MenuPopups.new()
+
 func _ready() -> void:
+	add_child(_popups)
+	_add_support_buttons()
 	back_button.text = ""
 	back_button.icon = BACK_ICON
 	back_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -24,8 +29,25 @@ func _ready() -> void:
 	restore_ads_button.pressed.connect(BillingManager.restore_purchases)
 	BillingManager.status_changed.connect(_on_billing_status)
 	BillingManager.ads_removed_changed.connect(_on_ads_removed_changed)
+	BillingManager.catalog_changed.connect(_update_purchase_status)
 	_apply_style()
 	_update_purchase_status()
+
+func _add_support_buttons() -> void:
+	var content := $Margin/VBox/Panel/Scroll/Content
+	for action in [
+		["Rate the Game", "rate"],
+		["Share With Friends", "share"],
+		["Buy the Developer a Coffee", "coffee"],
+	]:
+		var button := Button.new()
+		button.text = action[0]
+		button.custom_minimum_size.y = 56
+		button.add_theme_stylebox_override("normal", _button_style(Color("#434cb0"), Color("#9098eb")))
+		button.add_theme_stylebox_override("hover", _button_style(Color("#515bc2"), Color("#9098eb")))
+		button.add_theme_stylebox_override("pressed", _button_style(Color("#363d90"), Color("#9098eb")))
+		button.pressed.connect(_popups.show_support.bind(action[1]))
+		content.add_child(button)
 
 func _apply_style() -> void:
 	var panel_style := StyleBoxFlat.new()
@@ -97,10 +119,11 @@ func _on_ads_removed_changed(_removed: bool) -> void:
 
 func _update_purchase_status() -> void:
 	if GameState.ads_removed:
-		remove_ads_button.text = "BANNERS + INTERSTITIALS REMOVED"
+		remove_ads_button.text = "ADS REMOVED"
 		remove_ads_button.disabled = true
-		purchase_status.text = "Rewarded ads remain available for hints and bonuses."
+		purchase_status.text = "All ads are permanently removed."
 	else:
-		remove_ads_button.text = "REMOVE BANNERS + INTERSTITIALS"
+		var price := BillingManager.price_for("remove_ads")
+		remove_ads_button.text = "REMOVE ADS" if price.is_empty() else "REMOVE ADS  •  " + price
 		remove_ads_button.disabled = false
-		purchase_status.text = "One-time purchase. Rewarded ads remain available."
+		purchase_status.text = "No Ads Today. Remove Ads is a permanent purchase." if AdManager.no_fill_this_launch else "One-time purchase to remove all ads."

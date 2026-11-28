@@ -8,15 +8,11 @@
 
 config_version=5
 
-[admob]
-
-general/android/app_id="ca-app-pub-3940256099942544~3347511713"
-
 [application]
 
 config/name="Daily Mind Excersize"
 config/description="Daily word and number brain games"
-config/version="1.0.4"
+config/version="1.0.5"
 run/main_scene="res://scenes/splash.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.07, 0.07, 0.29, 1)
@@ -51,6 +47,10 @@ theme/custom="res://resources/game_theme.tres"
 [internationalization]
 
 locale/translations=PackedStringArray("res://addons/admob/gdscript/sample/translations/admob_sample.en.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.pt_BR.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.es.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.zh_CN.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.ja.translation")
+
+[monetization]
+
+ads_enabled=false
 
 [rendering]
 

@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/generated/daily-mind-owl-menu-background.png" id="2_background"]
 [ext_resource type="Texture2D" path="res://assets/generated/daily-mind-owl-mascot.png" id="3_mascot"]
 [ext_resource type="FontFile" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="4_title_font"]
+[ext_resource type="Texture2D" path="res://assets/generated/reward-coin.png" id="5_coin"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -36,13 +37,47 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.025, 0.025, 0.13, 0.12)
 
+[node name="CoinHUD" type="PanelContainer" parent="."]
+z_index = 101
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -142.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 62.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Wallet" type="HBoxContainer" parent="CoinHUD"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Coin" type="TextureRect" parent="CoinHUD/Wallet"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Balance" type="Label" parent="CoinHUD/Wallet"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 23
+text = "0"
+
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 38.0
-offset_top = 28.0
+offset_top = 70.0
 offset_right = -38.0
 offset_bottom = -46.0
 grow_horizontal = 2
@@ -105,8 +140,35 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "DAILY CHALLENGE"
 
+[node name="Extras" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StoreButton" type="Button" parent="Margin/VBox/Extras"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 19
+text = "Coin Store"
+expand_icon = true
+
+[node name="RewardButton" type="Button" parent="Margin/VBox/Extras"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "Daily Reward"
+
 [node name="SettingsButton" type="Button" parent="Margin/VBox"]
 custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "SETTINGS"
+
+[node name="VersionLabel" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_colors/font_color = Color(0.7, 0.89, 1, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1

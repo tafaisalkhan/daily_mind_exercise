@@ -378,7 +378,7 @@ func _show_zero_coin_failure() -> void:
 	next_level_btn.disabled = false
 	failure_reward_btn.text = "WATCH AD  +100 COINS"
 	failure_reward_btn.disabled = false
-	failure_reward_btn.visible = true
+	failure_reward_btn.visible = AdManager.is_rewarded_ready()
 	victory_dimmer.visible = true
 	victory_dimmer.modulate.a = 0.0
 	victory_shadow.visible = true
@@ -597,7 +597,7 @@ func _play_level_complete_sequence(stars: int, reward: int) -> void:
 
 	_spawn_victory_particles()
 	retry_level_btn.visible = false
-	completion_reward_btn.visible = true
+	completion_reward_btn.visible = AdManager.is_rewarded_ready()
 	completion_reward_btn.disabled = false
 	completion_reward_btn.text = "▶  WATCH AD +100 COINS"
 	await _fly_reward_coins(reward)
@@ -782,5 +782,3 @@ func _on_reward_coin_arrived(amount: int, coin: TextureRect) -> void:
 	update_coins_display()
 	if is_instance_valid(coin):
 		coin.queue_free()
-
-
